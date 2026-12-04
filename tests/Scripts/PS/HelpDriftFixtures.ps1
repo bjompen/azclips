@@ -1,6 +1,6 @@
 # Smoke fixtures for build/Test-PSHelpMarkdown.ps1.
 #
-# Verifies PSL13/PSL14 fire on the expected inputs and stay silent on clean input.
+# Verifies PSL13/PSL14/PSL18 fire on the expected inputs and stay silent on clean input.
 # Each scenario runs in a fresh temp module + child pwsh so DLL locks and PlatyPS
 # state don't leak across scenarios.
 #
@@ -12,6 +12,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot   = Resolve-Path (Join-Path $PSScriptRoot '../../..')
 $gateScript = Join-Path $repoRoot 'build/Test-PSHelpMarkdown.ps1'
 if (-not (Test-Path $gateScript)) { throw "Gate script not found at $gateScript" }
+. (Join-Path $repoRoot 'build/PSHelpUri.ps1')
 
 # --- Cmdlet source templates --------------------------------------------------
 # Each template compiles to HelpDrift.dll containing one exported Get-TestWidget cmdlet.
@@ -79,7 +80,7 @@ function New-ScratchModule
     )
     # Isolated child pwsh so PlatyPS + Import-Module's DLL locks release when it exits.
     pwsh -NoProfile -Command {
-        param($tmp, $code, $sma)
+        param($tmp, $code, $sma, $helpUri)
         $ErrorActionPreference = 'Stop'
         $moduleDir = Join-Path $tmp 'HelpDrift'
         New-Item -ItemType Directory -Path $moduleDir -Force | Out-Null
@@ -97,11 +98,11 @@ function New-ScratchModule
         New-Item -ItemType Directory -Path $helpDir -Force | Out-Null
         # New-MarkdownCommandHelp emits under <OutputFolder>/<ModuleName>/. Flatten one level so
         # the layout matches src/PS/<Module>/help/<Cmdlet>.md that the gate expects.
-        New-MarkdownCommandHelp -ModuleInfo (Get-Module HelpDrift) -OutputFolder $helpDir -Force | Out-Null
+        New-MarkdownCommandHelp -ModuleInfo (Get-Module HelpDrift) -HelpUri $helpUri -OutputFolder $helpDir -Force | Out-Null
         Get-ChildItem -Path (Join-Path $helpDir 'HelpDrift') -Filter '*.md' -File |
             Move-Item -Destination $helpDir -Force
         Remove-Item -Path (Join-Path $helpDir 'HelpDrift') -Recurse -Force -ErrorAction SilentlyContinue
-    } -Args $TempRoot, $CmdletCode, $SmaAssembly
+    } -Args $TempRoot, $CmdletCode, $SmaAssembly, (Get-AzPowerShellHelpUri -SourceModule HelpDrift -CmdletName Get-TestWidget)
     if ($LASTEXITCODE -ne 0) { throw "New-ScratchModule failed (exit $LASTEXITCODE)" }
 }
 
@@ -123,6 +124,51 @@ function Set-ScratchDll
     if ($LASTEXITCODE -ne 0) { throw "Set-ScratchDll failed (exit $LASTEXITCODE)" }
 }
 
+function Test-PackagedHelpUri
+{
+    param([Parameter(Mandatory)][string]$ModuleDir)
+
+    pwsh -NoProfile -Command {
+        param($moduleDir, $buildScript, $expectedUri)
+        $ErrorActionPreference = 'Stop'
+        $root = Join-Path (Split-Path $moduleDir) 'package'
+        $sourceRoot = Join-Path $root 'source'
+        $artifactsRoot = Join-Path $root 'artifacts'
+        $sourcePs = Join-Path $sourceRoot 'src/PS'
+        $stagedPs = Join-Path $artifactsRoot 'PS'
+        New-Item -ItemType Directory -Path $sourcePs, $stagedPs -Force | Out-Null
+        Copy-Item -LiteralPath $moduleDir -Destination $sourcePs -Recurse
+        Copy-Item -LiteralPath $moduleDir -Destination $stagedPs -Recurse
+
+        # Exercise the production publisher without invoking the solution build.
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($buildScript, [ref]$null, [ref]$null)
+        foreach ($name in @('ConvertTo-AzclipsModuleMaml', 'Repair-MamlExampleCodeBlocks', 'Publish-AzclipsHelpArtifacts')) {
+            $definition = $ast.Find({
+                param($node)
+                $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name
+            }, $true)
+            if (-not $definition) { throw "Missing build function '$name'." }
+            . ([scriptblock]::Create($definition.Extent.Text))
+        }
+        Publish-AzclipsHelpArtifacts -RepoRoot $sourceRoot -ArtifactsRoot $artifactsRoot
+
+        Import-Module (Join-Path $stagedPs 'HelpDrift/HelpDrift.psd1') -ErrorAction Stop
+        $command = Get-Command 'HelpDrift\Get-TestWidget' -ErrorAction Stop
+        if ($command.HelpUri -cne $expectedUri) {
+            throw "Packaged command resolved HelpUri '$($command.HelpUri)', expected '$expectedUri'."
+        }
+        $help = Get-Help -Name 'HelpDrift\Get-TestWidget' -Full -ErrorAction Stop
+        if (@($help.RelatedLinks.NavigationLink.Uri) -cnotcontains $expectedUri) {
+            throw 'Packaged MAML did not expose the online help link to Get-Help.'
+        }
+        if ($help.Name -ne 'Get-TestWidget' -or -not $help.Parameters.Parameter) {
+            throw 'Packaged full help lost its command name or parameters.'
+        }
+        Write-Host '[Packaged MAML online help URI] PASS'
+    } -Args $ModuleDir, (Join-Path $repoRoot 'build/build.ps1'), (Get-AzPowerShellHelpUri -SourceModule HelpDrift -CmdletName Get-TestWidget)
+    if ($LASTEXITCODE -ne 0) { throw "Packaged online help regression failed (exit $LASTEXITCODE)" }
+}
+
 # --- Scenario runner ----------------------------------------------------------
 
 function Invoke-Scenario
@@ -132,7 +178,8 @@ function Invoke-Scenario
         [Parameter(Mandatory)][string]$ScaffoldCode,
         [string]$ValidateCode,
         [scriptblock]$MutateMd,
-        [string]$ExpectPsl
+        [string]$ExpectPsl,
+        [string]$ExpectMessage
     )
 
     Write-Host ("=" * 60)
@@ -171,11 +218,15 @@ function Invoke-Scenario
         {
             if ($exit -ne 0) { throw "[$Name] expected exit 0 (clean); got $exit`n$joined" }
             if ($joined -match 'PSL\d+') { throw "[$Name] expected no PSL records; got:`n$joined" }
+            Test-PackagedHelpUri -ModuleDir $moduleDir
         }
         else
         {
             if ($exit -eq 0) { throw "[$Name] expected non-zero exit; got 0`n$joined" }
             if ($joined -notmatch $ExpectPsl) { throw "[$Name] expected /$ExpectPsl/ in output; got:`n$joined" }
+            if ($ExpectMessage -and -not $joined.Contains($ExpectMessage)) {
+                throw "[$Name] expected diagnostic '$ExpectMessage'; got:`n$joined"
+            }
         }
 
         Write-Host "[$Name] PASS`n"
@@ -227,6 +278,28 @@ Invoke-Scenario -Name 'schema-corrupt' `
         Set-Content -Path $md -Value 'not a valid PlatyPS md — no frontmatter, no anything.' -Encoding utf8 -NoNewline
     } `
     -ExpectPsl 'PSL1[34]_'
+
+foreach ($case in @(
+    @{ Name = 'missing-help-uri'; Field = '' }
+    @{ Name = 'empty-help-uri'; Field = "HelpUri: ''" }
+    @{ Name = 'malformed-help-uri'; Field = 'HelpUri: not-a-url' }
+    @{ Name = 'wrong-help-module'; Field = 'HelpUri: https://learn.microsoft.com/powershell/module/az.accounts/get-testwidget?view=azps-preview' }
+    @{ Name = 'wrong-help-command'; Field = 'HelpUri: https://learn.microsoft.com/powershell/module/az.helpdrift/get-otherwidget?view=azps-preview' }
+    @{ Name = 'wrong-help-view'; Field = 'HelpUri: https://learn.microsoft.com/powershell/module/az.helpdrift/get-testwidget?view=azps-latest' }
+)) {
+    $actualUri = if ($case.Field -in @('', "HelpUri: ''")) {
+        '<missing or empty>'
+    } else {
+        "'$($case.Field.Substring('HelpUri: '.Length))'"
+    }
+    Invoke-Scenario -Name $case.Name -ScaffoldCode $oneParamMandatoryCode -MutateMd {
+        param($md)
+        $content = [IO.File]::ReadAllText($md)
+        $replacement = if ($case.Field) { "$($case.Field)`n" } else { '' }
+        [IO.File]::WriteAllText($md, ($content -replace '(?m)^HelpUri:[^\r\n]*\r?\n', $replacement))
+    } -ExpectPsl 'PSL18_InvalidHelpUri' `
+        -ExpectMessage "Expected HelpUri 'https://learn.microsoft.com/powershell/module/az.helpdrift/get-testwidget?view=azps-preview'; found $actualUri."
+}
 
 # Exercise the authored descriptions without loading product modules or running their commands.
 pwsh -NoProfile -Command {

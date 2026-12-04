@@ -2,7 +2,7 @@
 summary: Start a stopped virtual machine.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/vm?view=azure-cli-preview#az-vm-start
 ---
 
 Description: Power on a stopped or deallocated virtual machine. Target a single VM with `--name` and `--resource-group`, or pass one or more full resource IDs to `--ids` to start several VMs in one invocation. When `--ids` is used it supplies the subscription, resource group, and VM name for each target, so `--name`, `--resource-group`, and `--subscription-id` are ignored. The command waits for the long-running start operation to finish and returns no output on success.

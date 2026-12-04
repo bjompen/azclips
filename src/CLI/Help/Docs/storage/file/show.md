@@ -2,7 +2,7 @@
 summary: Show the properties of a file.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/file?view=azure-cli-preview#az-storage-file-show
 ---
 
 Description: Get the system properties and metadata of a file, such as its content length and content type, without downloading its content.

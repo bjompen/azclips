@@ -25,12 +25,12 @@ profile:
   - docs/azure-cli/docs-conceptual/install-overview.md
   - docs/azure-cli/docs-conceptual/install-cli-manual.md
   - docs/azure-cli/docs-conceptual/troubleshooting.md
-  - wiki/01-getting-started/overview.md
-  - wiki/02-deep-dive/authentication.md
-  - wiki/02-deep-dive/configuration-profiles.md
-  - wiki/02-deep-dive/extension-system.md
-  - wiki/02-deep-dive/ai-agent.md
-  - wiki/02-deep-dive/build-cicd.md
+  - eng-docs/spec/ARCHITECTURE.md
+  - eng-docs/spec/auth-context.md
+  - eng-docs/spec/config-implementation.md
+  - eng-docs/spec/extension-framework.md
+  - eng-docs/spec/agent-experience.md
+  - eng-docs/spec/ci.md
   triage_owner_labels:
     codegen-extensibility: act-codegen-extensibility-squad
     experience-enablement: act-experience-enablement-squad

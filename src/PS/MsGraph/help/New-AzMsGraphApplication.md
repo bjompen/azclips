@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.MsGraph.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.msgraph/new-azmsgraphapplication?view=azps-preview
 Locale: en-US
 Module Name: MsGraph
 ms.date: 09/01/2026

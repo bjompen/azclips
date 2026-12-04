@@ -2,7 +2,7 @@
 summary: Create a directory in a file share.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/directory?view=azure-cli-preview#az-storage-directory-create
 ---
 
 Description: Create a directory in a file share. Nested paths such as `parent/child` are supported, but the parent directory must already exist.

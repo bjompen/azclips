@@ -2,7 +2,7 @@
 summary: List Microsoft Entra application registrations.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/app?view=azure-cli-preview#az-msgraph-app-list
 ---
 
 Description: Return application registrations from Microsoft Graph. All pages are returned, following the Graph `@odata.nextLink` continuation. Use `--display-name` for a quick equality lookup, or `--filter` for any other OData expression.

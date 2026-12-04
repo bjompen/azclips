@@ -5,6 +5,7 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 using Core.Abstractions;
+using System.Text.Json.Serialization;
 
 namespace Core.Cli.Help
 {
@@ -16,7 +17,11 @@ namespace Core.Cli.Help
         string Verb,
         string Version,
         string RootSummary,
-        IList<HelpCommand> Commands);
+        IList<HelpCommand> Commands)
+    {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? RootOnlineVersion { get; init; }
+    }
 
     public record HelpCommand(
         string CliName,
@@ -28,7 +33,11 @@ namespace Core.Cli.Help
         HelpTag[] Tags,
         string? PreviewMessage = null,
         string? ExperimentalMessage = null,
-        string? DeprecatedMessage = null);
+        string? DeprecatedMessage = null)
+    {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? OnlineVersion { get; init; }
+    }
 
     public record HelpParameter(
         string Name,
@@ -59,14 +68,22 @@ namespace Core.Cli.Help
     /// <summary>Index entry for a verb-level root group.</summary>
     public record HelpGroupIndexEntry(
         string Verb,
-        string Summary);
+        string Summary)
+    {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? OnlineVersion { get; init; }
+    }
 
     /// <summary>Index entry for a single command. <see cref="Verb"/> is the verb namespace it belongs to.</summary>
     public record HelpCommandIndexEntry(
         string CliName,
         string PsName,
         string Verb,
-        string Summary);
+        string Summary)
+    {
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? OnlineVersion { get; init; }
+    }
 
     public record HelpCatalogHeader(int SchemaVersion, string CoreVersion, string ExtensionFingerprint);
     public record HelpManifestDocument(HelpCatalogHeader Header, IList<HelpManifest> Manifests);

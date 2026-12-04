@@ -2,7 +2,7 @@
 summary: Install an extension package from a feed or local file.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/extension?view=azure-cli-preview#az-extension-add
 ---
 
 Description: Install an extension package into the user extension directory from a NuGet feed or a local .nupkg file. Use `--name` for package-based installs or `--path` for local artifacts. After installation, the package is discoverable by subsequent `az` commands without any manual registry edits.

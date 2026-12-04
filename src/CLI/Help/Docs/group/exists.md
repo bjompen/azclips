@@ -2,7 +2,7 @@
 summary: Check whether a resource group exists.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/group?view=azure-cli-preview#az-group-exists
 ---
 
 Description: Check whether a resource group exists in a subscription. The command returns `true` when the resource group exists and `false` when it does not. The subscription defaults to the active profile when `--subscription-id` is omitted.

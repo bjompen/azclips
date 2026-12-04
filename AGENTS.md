@@ -13,7 +13,7 @@
 - `src/PS/` contains PowerShell module projects and manifests.
 - `tests/` contains xUnit test projects and fixtures.
 - `tools/` contains repository tooling.
-- `docs/` and `wiki/` contain documentation.
+- `docs/` contains product documentation; `eng-docs/` contains engineering documentation.
 
 ## Coding Guidelines
 - Use C# with nullable enabled and implicit usings.

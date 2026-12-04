@@ -14,6 +14,17 @@ namespace Cli.Tests;
 public class MarkdownCommandHelpProviderTests
 {
     [Theory]
+    [InlineData("online version: https://learn.microsoft.com/cli/azure/vm?view=azure-cli-preview#az-vm-list",
+        "https://learn.microsoft.com/cli/azure/vm?view=azure-cli-preview#az-vm-list")]
+    [InlineData("online version:", null)]
+    [InlineData("schema: 1.0.0", null)]
+    public void Parse_PreservesOnlineVersionOrLeavesItUnavailable(string field, string? expected)
+    {
+        var result = MarkdownCommandHelpProvider.Parse($"---\nsummary: List VMs.\n{field}\n---\n");
+        Assert.Equal(expected, result.OnlineVersion);
+    }
+
+    [Theory]
     [InlineData("\n")]
     [InlineData("\r\n")]
     public void Parse_PreservesDescriptionParagraphsWithoutConsumingExamples(string newline)

@@ -2,7 +2,7 @@
 summary: List virtual machines.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/vm?view=azure-cli-preview#az-vm-list
 ---
 
 Description: Return a list of virtual machines, including each machine's name, size, location, and provisioning state. Omit `--resource-group` to list every virtual machine in the subscription. `--show-details` runs one extra request per virtual machine, so it is slow, and fetches details for at most 100 virtual machines. Use this command for inventory, audits, or before bulk operations such as start, stop, or delete.

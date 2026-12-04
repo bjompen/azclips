@@ -2,7 +2,7 @@
 summary: Create a virtual network.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/network/vnet?view=azure-cli-preview#az-network-vnet-create
 ---
 
 Description: Provision an Azure virtual network in the specified resource group. Supply the VNet address space with `--address-prefixes`; when omitted it defaults to `10.0.0.0/16` unless `--ipam-allocations` is used. Subnets can be declared either with the compound `--subnets` argument (repeat it once per subnet, passing `KEY=VALUE` tokens) or with the positional `--subnet-names` / `--subnet-address-prefixes` pair, which are matched positionally: the first prefix list belongs to the first subnet name, and so on.

@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.Storage.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.storage/new-azstoragefile?view=azps-preview
 Locale: en-US
 Module Name: Storage
 ms.date: 11/12/2026

@@ -19,6 +19,7 @@ namespace Azclips.Help.Tool
         {
             var verbFolder = HelpCommandKey.ToExtensionFolder(verb);
             var helpDir = Core.Cli.Help.HelpPaths.CliVerbHelpDir(repoRoot, verbFolder);
+            var onlineVersions = CliHelpOnlineVersion.Load(repoRoot);
             Directory.CreateDirectory(helpDir);
 
             var scopedKeys = ScopeKeysToVerb(extensionIndex.GetCommandTable(ClientType.CLI), verb)
@@ -29,7 +30,8 @@ namespace Azclips.Help.Tool
             var skipped = 0;
 
             var indexPath = Path.Combine(helpDir, "index.md");
-            if (TryWrite(indexPath, BuildGroupIndexTemplate(verb, groupKey: string.Empty)))
+            var rootUrl = onlineVersions.GetUrl(verb, isGroup: !scopedKeys.Any(static kv => kv.Key.Length == 0));
+            if (TryWrite(indexPath, BuildGroupIndexTemplate(verb, string.Empty, rootUrl)))
             {
                 created++;
             }
@@ -48,7 +50,7 @@ namespace Azclips.Help.Tool
                 var groupFile = HelpCommandKey.ToGroupIndexFileName(prefix);
                 var path = Path.Combine(helpDir, groupFile.Replace('/', Path.DirectorySeparatorChar));
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                if (TryWrite(path, BuildGroupIndexTemplate(verb, prefix)))
+                if (TryWrite(path, BuildGroupIndexTemplate(verb, prefix, onlineVersions.GetUrl(verb + " " + prefix, isGroup: true))))
                 {
                     created++;
                 }
@@ -69,7 +71,7 @@ namespace Azclips.Help.Tool
                 var relative = HelpCommandKey.ToHelpFileName(subKey);
                 var path = Path.Combine(helpDir, relative.Replace('/', Path.DirectorySeparatorChar));
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-                if (TryWrite(path, BuildCommandTemplate(verb, subKey, metadata)))
+                if (TryWrite(path, BuildCommandTemplate(verb, subKey, metadata, onlineVersions.GetUrl(verb + " " + subKey, isGroup: false))))
                 {
                     created++;
                 }
@@ -127,7 +129,7 @@ namespace Azclips.Help.Tool
             return true;
         }
 
-        private static string BuildGroupIndexTemplate(string verb, string groupKey)
+        private static string BuildGroupIndexTemplate(string verb, string groupKey, string? onlineVersion)
         {
             var displayPath = string.IsNullOrEmpty(groupKey) ? verb : verb + " " + groupKey;
 
@@ -136,7 +138,7 @@ namespace Azclips.Help.Tool
             sb.AppendLine($"summary: TODO \u2014 one-sentence description of the {displayPath} command group.");
             sb.AppendLine("status: ga");
             sb.AppendLine("schema: 1.0.0");
-            sb.AppendLine("online version:");
+            sb.AppendLine(onlineVersion is null ? "online version:" : $"online version: {onlineVersion}");
             sb.AppendLine("---");
             sb.AppendLine();
             sb.AppendLine($"Description: TODO \u2014 describe what the `az {displayPath}` command group does.");
@@ -149,14 +151,14 @@ namespace Azclips.Help.Tool
             return sb.ToString();
         }
 
-        private static string BuildCommandTemplate(string verb, string subKey, CommandMetadata metadata)
+        private static string BuildCommandTemplate(string verb, string subKey, CommandMetadata metadata, string? onlineVersion)
         {
             var sb = new StringBuilder();
             sb.AppendLine("---");
             sb.AppendLine($"summary: TODO — short summary of `az {verb} {subKey}`.");
             sb.AppendLine("status: ga");
             sb.AppendLine("schema: 1.0.0");
-            sb.AppendLine("online version:");
+            sb.AppendLine(onlineVersion is null ? "online version:" : $"online version: {onlineVersion}");
             sb.AppendLine("---");
             sb.AppendLine();
             sb.AppendLine($"Description: TODO — describe what `az {verb} {subKey}` does and when to use it.");

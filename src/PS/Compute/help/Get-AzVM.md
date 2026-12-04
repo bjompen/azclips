@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.Compute.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.compute/get-azvm?view=azps-preview
 Locale: en-US
 Module Name: Compute
 ms.date: 11/05/2026

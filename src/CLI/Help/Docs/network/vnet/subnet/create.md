@@ -2,7 +2,7 @@
 summary: Create or update a subnet.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/network/vnet/subnet?view=azure-cli-preview#az-network-vnet-subnet-create
 ---
 
 Description: Create or replace a subnet in an existing virtual network.

@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.Resources.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.resources/remove-azsubdeployment?view=azps-preview
 Locale: en-US
 Module Name: Resources
 ms.date: 10/09/2026

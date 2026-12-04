@@ -2,7 +2,7 @@
 summary: Delete a resource group and all resources it contains.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/group?view=azure-cli-preview#az-group-delete
 ---
 
 Description: Delete a resource group and all resources it contains. The command waits for deletion to finish.

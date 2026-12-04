@@ -60,7 +60,7 @@ Results are saved to `artifacts/Benchmark/<timestamp>/` (or `artifacts/Benchmark
 - `results/` - BenchmarkDotNet's own exports (full JSON + GitHub-flavored Markdown)
 - `telemetry/<PRODUCT>.<Class>.<Method>.jsonl` - 100 sampled CLI traces per benchmark method (one span per line)
 
-When `--sidecar-out` is passed (CI does this; a plain local run does not), aggregated span trees are written as `<sidecar-out>/<EXT|LOCAL>/<PRODUCT>/<Benchmark>.json` and uploaded as the `benchmark-trace-sidecars` workflow artifact.
+When `--sidecar-out` is passed (CI does this; a plain local run does not), aggregated span trees are written as `<sidecar-out>/<EXT|LOCAL>/<PRODUCT>/<Benchmark>.json` and published in the `Benchmark_Results` pipeline artifact.
 
 ---
 
@@ -86,8 +86,8 @@ Configured via BenchmarkDotNet attributes on `CLIBenchmarkBase` / `PSBenchmarkBa
 Each iteration runs the benchmark method exactly once (`[InvocationCount(1, 1)]`); 5,000 warmup and 5,000 measurement iterations are collected per benchmark. The two products are configured to measure the same thing — the warm, in-process per-command pipeline — excluding the cost of standing up their respective execution environments (process launch is excluded by running in-process; extension/module loading is excluded from the measured region on both sides). Per-iteration setup keeps every run isolated:
 
 - `[GlobalSetup]` (once per class): discovers the repo root; for CLI it also stages the required extensions into a benchmark-scoped `artifacts/Benchmark/home/extensions` layout; for PS it stages the module manifest closure under `artifacts/Benchmark/PS`.
-- `[IterationSetup]` (before each run): re-registers stub HTTP/auth services; for CLI it also re-registers the extension loaders + registry store pointed at the staged home, and swaps telemetry back to the production `TelemetryService` with the exporter aimed at this iteration's warmup/measured directory; for PS it creates and opens a fresh runspace and imports the module (both excluded from the measurement, so only the cmdlet invocation is measured).
-- `[IterationCleanup]` (after each run): disposes the DI container (which clears all registrations); for PS it also closes and disposes the runspace created in setup.
+- `[IterationSetup]` (before each run): re-registers stub HTTP/auth services; for CLI it also re-registers the extension loaders + registry store pointed at the staged home, and swaps telemetry back to the production `TelemetryService` with the exporter aimed at this iteration's warmup/measured directory and upload reservations kept in a benchmark-scoped home instead of `~/.azclips/traces`; for PS it creates and opens a fresh runspace and imports the module (both excluded from the measurement, so only the cmdlet invocation is measured).
+- `[IterationCleanup]` (after each run): disposes the DI container (which clears all registrations); for CLI it also deletes the iteration's telemetry upload reservation, because the in-process CLI never starts the uploader that normally removes it and each leftover reservation slows the next invocation; for PS it also closes and disposes the runspace created in setup.
 - `[GlobalCleanup]` (once per class): removes the staged extensions home (best-effort); for CLI it also samples the measured traces down to 100 and deletes the raw trace files.
 
 ### Product Implementations
@@ -196,9 +196,9 @@ Analyze them to spot bottlenecks → add new benchmark cases → validate fixes.
 CI aggregates each benchmark's sampled spans into one averaged span tree and publishes
 `main`'s trees under `dev/bench/traces/<EXT>/<PRODUCT>/<Benchmark>.json`. A
 pull-request run reads them back and renders `main` and the PR as two trees side by side
-in the workflow **job summary**, with a per-span `Δ%` between them. The comparison lives
-only in the job summary — a block is wide enough to need horizontal scrolling in a PR
-comment, so no trace comment is posted. Open the workflow run to read it.
+in the Azure DevOps **build summary** (the run's Extensions tab), with a per-span `Δ%`
+between them. The comparison lives only in the build summary — a block is wide enough to
+need horizontal scrolling in a PR comment, so the PR comment links to it instead.
 
 **Bars are not comparable across the gutter.** Each side's `%ROOT` and bar are scaled to
 that side's own root, exactly as a standalone tree is. When the roots differ, an
@@ -218,7 +218,7 @@ A span present on only one side renders a blank row on the absent side and `n/a`
 `Δ%` — it was added, removed, or renamed rather than made slower, and any real cost
 change still shows in its parent's `Δ%`.
 
-Baselines refresh only from the main pushes the path filter selects, so each extension's
+Baselines refresh only from the `main` builds whose changes select that extension, so each extension's
 baseline sits at its own commit. The header states which: `main @ abc1234 · 13 days ago`.
 A shared change (`src/Core`, `tests/Common`, the benchmark base classes) re-runs every
 extension and realigns them all.
@@ -228,12 +228,12 @@ To compare two local runs without CI:
 ```bash
 git switch main
 dotnet run --project tests/Benchmark/Benchmark.csproj -- --local --extension Resources
-python3 .github/scripts/aggregate-benchmark-traces.py \
+python3 devops/scripts/benchmark/aggregate_benchmark_traces.py \
   --input artifacts/Benchmark/<timestamp> --sidecar-out ./main-traces
 
 git switch my-branch
 dotnet run --project tests/Benchmark/Benchmark.csproj -- --local --extension Resources
-python3 .github/scripts/aggregate-benchmark-traces.py \
+python3 devops/scripts/benchmark/aggregate_benchmark_traces.py \
   --input artifacts/Benchmark/<timestamp> --baseline ./main-traces
 ```
 
@@ -255,13 +255,13 @@ Omitting `--baseline` renders the single-tree view.
 3. If the extension makes orchestrated/LRO calls that read response fields, add the
    minimal shape to `tests/Common/Stubs/StubResponseMappings.cs` + a fixture file.
 
-That's it — **no workflow or `Program.cs` edits are required.** The extension universe,
+That's it — **no pipeline or `Program.cs` edits are required.** The extension universe,
 the CI run matrix, per-extension change detection, the publish dashboards, and the
-fork-PR comment are all derived at runtime from the `[BenchmarkExtension]` attribute
-(see `.github/scripts/detect-benchmark-changes.sh`). Changes to shared code
-(`src/Core`, benchmark base classes, the workflow, the detection script, …) re-run
-every extension; a change confined to one extension's source or benchmark class runs
-only that extension.
+PR comment are all derived at runtime from the `[BenchmarkExtension]` attribute
+(see `devops/scripts/benchmark/detect_benchmark_changes.py`). Changes to shared code
+(`src/Core`, benchmark base classes, the benchmark pipeline templates and scripts, …) and
+to build-wide inputs (`Directory.Build.targets`, `NuGet.config`, …) re-run every extension;
+a change confined to one extension's source or benchmark class runs only that extension.
 
 ## Key Vault Coverage
 
@@ -282,4 +282,5 @@ select all benchmark suites in CI.
 
 ## See Also
 
+- [Benchmark Workflows](../../eng-docs/spec/benchmark-workflows.md) - How CI runs, compares and publishes benchmarks
 - [Grafana Dashboard](https://ms.portal.azure.com#view/Microsoft_Azure_PinToGrafana/AzureGrafana.ReactView/GalleryType/azure%20monitor/ConfigurationId/%2Fsubscriptions%2F9e223dbe-3399-4e19-88eb-0975f02ac87f%2FresourceGroups%2Fnori-app-insights%2Fproviders%2FMicrosoft.Dashboard%2Fdashboards%2Fnori-grafana-0203) - Live performance dashboard

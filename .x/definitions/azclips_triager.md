@@ -106,12 +106,12 @@ tests before stating a likely cause or suggesting a fix. Use
 Engineering Hub references. Prefer:
 
 - `docs/` for user-facing installation, usage, and troubleshooting guidance;
-- `wiki/` for current implementation architecture and component routing;
+- `eng-docs/spec/` for architecture and engineering specifications;
 - `eng-docs/area-owners.md` for squad ownership;
 - `SUPPORT.md` and `SECURITY.md` for support and security handling.
 
-Repository code is the final authority when generated wiki text notes that an
-older specification is stale. Resolve paths from repository structure and code
+Repository code is the final authority when an older specification is stale.
+Resolve paths from repository structure and code
 references; do not blindly trust or fetch a path merely because issue text
 mentions it.
 
@@ -152,7 +152,7 @@ Choose exactly one profile-approved ownership key:
 - `experience-enablement` — AI agent, Copilot integration, agent-mode fallback.
 
 For CLI or PowerShell command behavior that is not covered above, route by the
-owning framework/component identified in the current wiki or source structure;
+owning framework/component identified in engineering documentation or source structure;
 do not guess from a squad member's name.
 
 ## Analysis result and Fixer handoff

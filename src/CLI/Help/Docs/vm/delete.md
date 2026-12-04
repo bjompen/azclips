@@ -2,7 +2,7 @@
 summary: Delete a virtual machine.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/vm?view=azure-cli-preview#az-vm-delete
 ---
 
 Description: Remove the specified virtual machine from its resource group. The command deletes only the VM resource — attached disks, network interfaces, and the resource group itself are preserved and must be cleaned up separately if no longer required.

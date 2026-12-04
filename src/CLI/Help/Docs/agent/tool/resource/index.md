@@ -2,7 +2,7 @@
 summary: Search and inspect Azure resources from the local ARM cache.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/agent/tool/resource?view=azure-cli-preview
 ---
 
 Description: The `az agent tool resource` command group wraps the agent's resource-inspection tools (find, show, refresh, sku, tree) against the on-disk ARM cache under `~/.azclips/agent/arm/`. All commands emit JSON so external AI tools can consume them as skills. Cache-backed lookups are orders of magnitude faster than round-tripping to ARM.

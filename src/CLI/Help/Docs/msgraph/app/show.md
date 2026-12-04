@@ -2,7 +2,7 @@
 summary: Show a Microsoft Entra application registration by object ID.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/app?view=azure-cli-preview#az-msgraph-app-show
 ---
 
 Description: Retrieve a single application registration from Microsoft Graph by its object ID.

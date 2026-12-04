@@ -2,7 +2,7 @@
 summary: List all resource groups in a subscription.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/group?view=azure-cli-preview#az-group-list
 ---
 
 Description: Retrieve a list of all resource groups in the specified Azure subscription. If no subscription ID is provided, the default subscription from your current login context is used. Output includes group names and locations.

@@ -2,7 +2,7 @@
 summary: Manage local Azure CLI configuration settings and preferences.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/config?view=azure-cli-preview
 ---
 
 Description: View, set, update, or delete configuration values used by the Azure CLI. Configuration keys are organized in dot notation (e.g., core.logging.level, clients.cli.output.format). Configuration settings persist across CLI invocations and are stored in your local configuration file.

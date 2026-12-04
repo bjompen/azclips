@@ -2,7 +2,7 @@
 summary: List user-assigned managed identities.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/identity?view=azure-cli-preview#az-identity-list
 ---
 
 Description: List user-assigned managed identities in the current subscription or in a specific resource group.

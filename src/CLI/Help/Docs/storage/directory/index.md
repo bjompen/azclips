@@ -2,7 +2,7 @@
 summary: Manage directories in Azure file shares.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/directory?view=azure-cli-preview
 ---
 
 Description: Create, show, and delete directories in a file share. List the content of a directory with `az storage file list`.

@@ -1,0 +1,66 @@
+name: Deploy Developer Dashboards to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-dev-dashboards.yml'
+      - '.github/scripts/prepare-dev-dashboards.sh'
+      - '.github/scripts/test_prepare_dev_dashboards.py'
+  workflow_run:
+    workflows: ["Extension Test Coverage"]
+    types: [completed]
+    branches: [main]
+  # benchmark-publish.yml dispatches this after it pushes new benchmark results.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Test dashboard staging
+        run: python3 -S -B -m unittest discover -s .github/scripts -p test_prepare_dev_dashboards.py
+
+      - name: Checkout generated dev data from gh-pages
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: gh-pages
+          path: gh-pages-data
+          persist-credentials: false
+          sparse-checkout: |
+            dev/bench
+            dev/test-coverage
+
+      - name: Prepare dashboard site
+        run: bash .github/scripts/prepare-dev-dashboards.sh
+
+      - name: Setup Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: './pages'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

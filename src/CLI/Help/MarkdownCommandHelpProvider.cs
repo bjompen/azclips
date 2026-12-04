@@ -16,6 +16,7 @@ public sealed record MarkdownExample(string Title, string Command, bool IsPowerS
 /// </summary>
 public sealed record MarkdownCommandHelp(string Summary, string Description, IReadOnlyList<MarkdownExample> Examples)
 {
+    public string? OnlineVersion { get; init; }
     public static readonly MarkdownCommandHelp Empty = new(string.Empty, string.Empty, []);
 }
 
@@ -71,7 +72,10 @@ public static class MarkdownCommandHelpProvider
             examples.Add(new MarkdownExample(parsed.Title, parsed.Command, isPowerShell));
         }
 
-        return new MarkdownCommandHelp(summary, description, examples);
+        return new MarkdownCommandHelp(summary, description, examples)
+        {
+            OnlineVersion = string.IsNullOrWhiteSpace(frontmatter.OnlineVersion) ? null : frontmatter.OnlineVersion,
+        };
     }
 
     private static string? ResolveHelpFilePath(string extensionName, string commandKey)

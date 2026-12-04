@@ -129,7 +129,10 @@ namespace Core.Cli.Help
                     Tags: tags,
                     PreviewMessage: NullIfEmpty(processorInfo?.PreviewMessage),
                     ExperimentalMessage: NullIfEmpty(processorInfo?.ExperimentalMessage),
-                    DeprecatedMessage: NullIfEmpty(processorInfo?.DeprecatedMessage)));
+                    DeprecatedMessage: NullIfEmpty(processorInfo?.DeprecatedMessage))
+                {
+                    OnlineVersion = markdown.OnlineVersion,
+                });
             }
 
             var sortedCommands = commands
@@ -137,11 +140,15 @@ namespace Core.Cli.Help
                 .ThenBy(command => command.PsName, StringComparer.Ordinal)
                 .ToList();
 
+            var rootMarkdown = MarkdownCommandHelpProvider.Get(verbLower, string.Empty);
             return new HelpManifest(
                 Verb: verbLower,
                 Version: extensionVersion,
-                RootSummary: MarkdownCommandHelpProvider.Get(verbLower, string.Empty).Summary,
-                Commands: sortedCommands);
+                RootSummary: rootMarkdown.Summary,
+                Commands: sortedCommands)
+            {
+                RootOnlineVersion = rootMarkdown.OnlineVersion,
+            };
         }
 
         /// <summary>
@@ -158,7 +165,10 @@ namespace Core.Cli.Help
             {
                 groups.Add(new HelpGroupIndexEntry(
                     Verb: manifest.Verb,
-                    Summary: manifest.RootSummary));
+                    Summary: manifest.RootSummary)
+                {
+                    OnlineVersion = manifest.RootOnlineVersion,
+                });
 
                 foreach (var command in manifest.Commands)
                 {
@@ -166,7 +176,10 @@ namespace Core.Cli.Help
                         CliName: command.CliName,
                         PsName: command.PsName,
                         Verb: manifest.Verb,
-                        Summary: command.Summary));
+                        Summary: command.Summary)
+                    {
+                        OnlineVersion = command.OnlineVersion,
+                    });
                 }
             }
 

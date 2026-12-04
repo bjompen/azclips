@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using Core.Abstractions;
 using Tests.Common.Utilities;
 
 namespace Benchmark.Telemetry;
@@ -52,6 +53,43 @@ internal sealed class BenchmarkTelemetryArtifacts
 
     /// <summary>Where measured-iteration traces are written. The only directory consumed.</summary>
     internal string ActualDirectory => Path.Combine(_telemetryRoot, "actual");
+
+    /// <summary>
+    /// Home root for the CLI's telemetry upload reservations, which it otherwise writes to the real
+    /// <c>~/.azclips/traces</c>. Deleted with the rest of this method's directories by <see cref="Prune"/>.
+    /// </summary>
+    internal string UploadReservationHome => Path.Combine(_telemetryRoot, "home");
+
+    /// <summary>
+    /// Deletes the upload reservations the last iteration left behind. Runs in [IterationCleanup],
+    /// outside the measured region.
+    /// </summary>
+    /// <remarks>
+    /// In production the detached uploader deletes each reservation once its trace is sent, but the
+    /// in-process CLI never starts it. Every reservation left behind makes the next invocation's
+    /// lookup scan one more file, so each iteration must start with the drained queue a user sees.
+    /// The directory and its lock file are kept, as they are after a real upload.
+    /// </remarks>
+    internal void ClearUploadReservations()
+    {
+        var directory = Path.Combine(UploadReservationHome, HomePaths.TraceDirectoryName);
+        if (!Directory.Exists(directory))
+        {
+            return;
+        }
+
+        foreach (var reservation in Directory.EnumerateFiles(directory, "traces-hold-*.json"))
+        {
+            try
+            {
+                File.Delete(reservation);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // A scanner may briefly hold the file; the next iteration's cleanup retries it.
+            }
+        }
+    }
 
     /// <summary>
     /// Samples the measured traces into the run's output file and removes the raw ones. Never

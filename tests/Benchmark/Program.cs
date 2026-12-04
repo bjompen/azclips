@@ -10,6 +10,7 @@ using BenchmarkDotNet.Columns;
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Exporters;
 using BenchmarkDotNet.Exporters.Json;
+using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
@@ -75,7 +76,12 @@ public class Program
             .WithSummaryStyle(SummaryStyle.Default
                 .WithMaxParameterColumnWidth(50)
                 .WithTimeUnit(TimeUnit.Second))
-            .WithOptions(ConfigOptions.DisableOptimizationsValidator);
+            .WithOptions(ConfigOptions.DisableOptimizationsValidator)
+            // BenchmarkDotNet's generated project turns off Directory.Build.targets, so it would miss the
+            // repository's cryptography pins and restore versions the NuGet feed won't serve anonymously.
+            .AddJob(Job.Default
+                .WithArguments([new MsBuildArgument("/p:ImportDirectoryBuildTargets=true")])
+                .AsMutator());
 
         // Get benchmark types based on --product filter
         var benchmarkTypes = GetBenchmarkTypes(productFilter, extensionFilter);

@@ -12,7 +12,7 @@
 RootModule = '../../../artifacts/Debug/Microsoft.Azure.Azclips.Cmdlets.Config.dll'
 
 # Version number of this module.
-ModuleVersion = '0.1.6'
+ModuleVersion = '0.1.7'
 
 # Supported PSEditions
 CompatiblePSEditions = @('Core')
@@ -52,7 +52,7 @@ PowerShellVersion = '7.6'
 
 # Modules that must be imported into the global environment prior to importing this module
 RequiredModules = @(
-    @{ ModuleName = '../Accounts/Accounts.psd1'; ModuleVersion = '0.1.5' }
+    @{ ModuleName = '../Accounts/Accounts.psd1'; ModuleVersion = '0.1.6' }
 )
 
 # Assemblies that must be loaded prior to importing this module
@@ -120,7 +120,12 @@ PrivateData = @{
         # IconUri = ''
 
         # ReleaseNotes of this module
-        # ReleaseNotes = ''
+        ReleaseNotes = @'
+* List effective configuration including built-in defaults with 'Get-AzConfig'.
+    - Defaults are now included automatically; '-IncludeDefaults' has been removed. Use '-ConfiguredOnly' to show only file and environment values.
+    - 'Get-AzConfig' no longer requires '-Key'; keyed and section reads retain their existing behavior.
+    - Remove 'Get-AzConfigList'; use 'Get-AzConfig' for collection and single-setting reads.
+'@
 
     } # End of PSData hashtable
 

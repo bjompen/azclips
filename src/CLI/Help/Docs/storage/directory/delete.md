@@ -2,7 +2,7 @@
 summary: Delete an empty directory.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/directory?view=azure-cli-preview#az-storage-directory-delete
 ---
 
 Description: Delete a directory from a file share. The directory must be empty.

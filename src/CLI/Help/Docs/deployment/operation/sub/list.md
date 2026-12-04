@@ -2,7 +2,7 @@
 summary: List deployment operations at subscription scope.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/deployment/operation/sub?view=azure-cli-preview#az-deployment-operation-sub-list
 ---
 
 Description: List every operation of a subscription-scoped Azure Resource Manager deployment, mirroring `az deployment operation sub list`. `--name` (required, alias `-n`) is the deployment name and `--subscription-id` (optional) selects the subscription, defaulting to the active profile's subscription. Each operation reports its provisioning operation and state, timestamp, duration, status code and message, target resource, and the captured HTTP request and response. All result pages are retrieved and returned as a single array.

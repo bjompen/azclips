@@ -2,7 +2,7 @@
 summary: Show details for a virtual network.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/network/vnet?view=azure-cli-preview#az-network-vnet-show
 ---
 
 Description: Retrieve the full definition of a single virtual network, including its address space, subnets, and provisioning state. Use `--expand` to inline referenced sub-resources.

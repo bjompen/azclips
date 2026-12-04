@@ -2,7 +2,7 @@
 summary: Upload a local file as a block blob.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/blob?view=azure-cli-preview#az-storage-blob-upload
 ---
 
 Description: Upload a local file to a container as a block blob. An existing blob with the same name is not overwritten. Set content headers, metadata, tags, and the access tier on the new blob.

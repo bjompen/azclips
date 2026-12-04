@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="System.Management.Automation" />
   </ItemGroup>
 
   <ItemGroup>
@@ -34,10 +35,6 @@
     <ProjectReference Include="..\..\src\Extensions\*\*.csproj" />
     <ProjectReference Include="../../Agent/Commands/Agent.Commands.csproj" />
     <ProjectReference Include="../Common/Tests.Common.csproj" />
-
-    <!-- Reference TUI (an OutputType=Exe project) so we can unit-test its internal
-         line classifier via InternalsVisibleTo. -->
-    <ProjectReference Include="../../TUI/Core.Tui.csproj" />
 
     <!-- Shared-verb contract test fixtures. ReferenceOutputAssembly=false so fixture
          types don't leak into the test compilation; we only need the DLLs built so the test can

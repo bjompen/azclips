@@ -2,7 +2,7 @@
 summary: List the deployments in a resource group.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/deployment/group?view=azure-cli-preview#az-deployment-group-list
 ---
 
 Description: List every Azure Resource Manager deployment scoped to a resource group. Results are returned as a flat array of deployments with their provisioning state, mode, timestamp, and outputs; paged results are followed automatically. The subscription defaults to the active profile's subscription unless `--subscription-id` is given.

@@ -2,7 +2,7 @@
 summary: Show a network security group.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/network/nsg?view=azure-cli-preview#az-network-nsg-show
 ---
 
 Description: Retrieve a single Azure network security group.

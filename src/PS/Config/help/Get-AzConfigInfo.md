@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.Config.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.config/get-azconfiginfo?view=azps-preview
 Locale: en-US
 Module Name: Config
 ms.date: 09/01/2026

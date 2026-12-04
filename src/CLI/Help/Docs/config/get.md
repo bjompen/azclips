@@ -2,7 +2,7 @@
 summary: Retrieve a configuration value.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/config?view=azure-cli-preview#az-config-get
 ---
 
 Description: Get the current value of a configuration setting by key. Configuration keys use dot notation (e.g., clients.cli.output.format, core.logging.level). If the key is not found, an error is displayed.

@@ -2,7 +2,7 @@
 summary: Recover from saved command failures with AI.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/troubleshoot?view=azure-cli-preview
 ---
 
 Description: Recover from a saved failure with AI, list saved failures, or show one saved failure locally. agent.recovery.trigger defaults to off, which saves no failures; set it to manual or auto first. Setting off later disables recovery and clears history. Use recover to start AI troubleshooting, list to view saved failures, and show to read one complete saved failure.

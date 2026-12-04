@@ -1,6 +1,6 @@
 # Validates every src/PS/<Module>/help/*.md against the built cmdlet binary by
 # running Test-/Import-/Update-/Compare-CommandHelp from Microsoft.PowerShell.PlatyPS 1.0.1
-# and emitting PSL13/PSL14 records for schema failures and parameter drift.
+# and emitting PSL13/PSL14/PSL18 records for schema failures, parameter drift, and invalid help URIs.
 #
 # Prerequisites: run `dotnet build azclips.slnx` first so the cmdlet DLLs exist.
 # Usage:
@@ -95,9 +95,10 @@ foreach ($moduleName in $modules)
         # Run PlatyPS in an isolated child pwsh (mirrors Publish-AzclipsHelpArtifacts in build.ps1) to
         # avoid YamlDotNet assembly conflicts and to guarantee a clean module unload between iterations.
         pwsh -NoProfile -Command {
-        param($manifest, $helpDir, $pathRoot)
+        param($manifest, $helpDir, $pathRoot, $moduleName, $helpUriScript)
         $ErrorActionPreference = 'Continue'
 
+        . $helpUriScript
         Import-Module Microsoft.PowerShell.PlatyPS -RequiredVersion 1.0.1 -ErrorAction Stop
         # Name-form RequiredModules refer to sibling modules; import them first.
         foreach ($required in @((Import-PowerShellDataFile $manifest).RequiredModules))
@@ -163,6 +164,17 @@ foreach ($moduleName in $modules)
             try
             {
                 $old = Import-MarkdownCommandHelp -Path $md -ErrorAction Stop 2>$null
+                $expectedUri = Get-AzPowerShellHelpUri -SourceModule $moduleName -CmdletName $file.BaseName
+                if ($old.OnlineVersionUrl -cne $expectedUri)
+                {
+                    $actualUri = if ([string]::IsNullOrWhiteSpace($old.OnlineVersionUrl)) {
+                        '<missing or empty>'
+                    } else {
+                        "'$($old.OnlineVersionUrl)'"
+                    }
+                    Write-Output "PSL18_InvalidHelpUri|$relPath|Expected HelpUri '$expectedUri'; found $actualUri. Run build/New-PSHelpMarkdown.ps1 -Module $moduleName -Refresh."
+                    $errorCount++
+                }
 
                 # Update-CommandHelp returns syntax parameters in reflection/declaration order,
                 # while Markdown uses canonical PowerShell syntax order (mandatory before optional).
@@ -219,7 +231,7 @@ foreach ($moduleName in $modules)
         }
 
         exit $errorCount
-    } -Args $manifest, $helpDir, $pathRoot
+    } -Args $manifest, $helpDir, $pathRoot, $moduleName, (Join-Path $PSScriptRoot 'PSHelpUri.ps1')
 
         # $LASTEXITCODE from a child pwsh block is the child's exit code = its error count.
         $totalErrors += [int]$LASTEXITCODE

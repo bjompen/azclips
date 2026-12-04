@@ -2,7 +2,7 @@
 summary: Validate a management-group deployment.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/deployment/mg?view=azure-cli-preview#az-deployment-mg-validate
 ---
 
 Description: Validate whether a template would be accepted for a management group scoped deployment, without creating any resources. Takes the same template, parameter, and `--validation-level` inputs as `az deployment mg create`. Validation always uses `Incremental` mode, even if `--mode Complete` is supplied. `--name` is optional and defaults to the template file or URI name without its extension, or a generated GUID when no valid name can be derived. Returns the validation result on success; on failure the command reports the validation errors and exits non-zero.

@@ -2,7 +2,7 @@
 summary: List role assignments.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/role/assignment?view=azure-cli-preview#az-role-assignment-list
 ---
 
 Description: List Azure RBAC role assignments at a subscription, resource group, or resource scope. The scope defaults to the active subscription.

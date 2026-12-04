@@ -2,7 +2,7 @@
 summary: Show details of a single resource group deployment.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/deployment/group?view=azure-cli-preview#az-deployment-group-show
 ---
 
 Description: Display a single Azure Resource Manager deployment scoped to a resource group, including its provisioning state, mode, timestamp, duration, template hash, outputs, and the resources it provisioned. Specify the resource group and the deployment name; the subscription defaults to the active profile's subscription unless `--subscription-id` is given.

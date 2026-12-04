@@ -2,7 +2,7 @@
 summary: List Microsoft Entra groups.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/group?view=azure-cli-preview#az-msgraph-group-list
 ---
 
 Description: List groups in your Microsoft Entra tenant. Filter results by a display name prefix or an OData `$filter` expression. You can also project custom fields with `--select`, include relationships with `--expand`, and use advanced OData options like `--orderby` and `--search`. Some advanced filters may require `--consistency-level eventual`.

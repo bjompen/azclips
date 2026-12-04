@@ -18,7 +18,7 @@ development container with the .NET 10.0 SDK and all required tools.
 ## npm Registry Configuration
 
 The `node` dev container feature installs pnpm and yarn via npm, and the repo
-has npm workspaces under `toolkit/` and `wiki/`, so the container needs a
+has npm workspaces under `toolkit/`, so the container needs a
 reachable npm registry. It defaults to the public one, so a plain clone works
 with no setup.
 

@@ -237,7 +237,10 @@ public sealed class RuntimeHelpDispatcher
             Description: markdown.Description,
             Parameters: [],
             Examples: examples,
-            Tags: []);
+            Tags: [])
+        {
+            OnlineVersion = markdown.OnlineVersion,
+        };
 
         WriteLines(() => _renderer.RenderCommand(command, TerminalWidth()));
         return true;

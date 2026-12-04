@@ -2,7 +2,7 @@
 summary: Create a federated identity credential on a user-assigned managed identity.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/identity/federated-credential?view=azure-cli-preview#az-identity-federated-credential-create
 ---
 
 Description: Create a federated identity credential that trusts an external OIDC issuer, so a workload presenting a matching token can exchange it for a Microsoft Entra access token on behalf of the managed identity. Specify either --subject or the claims-matching-expression pair, but not both.

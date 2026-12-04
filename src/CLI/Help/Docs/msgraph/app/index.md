@@ -2,7 +2,7 @@
 summary: Manage Microsoft Entra application registrations through Microsoft Graph.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/app?view=azure-cli-preview
 ---
 
 Description: Manage Microsoft Entra application registrations through Microsoft Graph. Use `az msgraph app create` to register an application, `az msgraph app show` to retrieve one by object ID, and `az msgraph app delete` to remove one.

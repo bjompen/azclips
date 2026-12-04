@@ -2,7 +2,7 @@
 summary: Update a user-assigned managed identity.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/identity?view=azure-cli-preview#az-identity-update
 ---
 
 Description: Update tags, identity isolation scope, resource assignment restrictions, or generic properties on a user-assigned managed identity.

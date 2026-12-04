@@ -2,7 +2,7 @@
 summary: Manage blobs in Azure Blob Storage.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/blob?view=azure-cli-preview
 ---
 
 Description: Upload, download, list, inspect, copy, and delete block blobs. Authenticate with `--account-name` and `--account-key`, or with `--sas-token`. Alternatively, pass the full blob or container URL with `--url`.

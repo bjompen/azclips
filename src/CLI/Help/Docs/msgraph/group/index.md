@@ -2,7 +2,7 @@
 summary: Manage Microsoft Entra groups.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/group?view=azure-cli-preview
 ---
 
 Description: Look up, list, and inspect the membership of Microsoft Entra groups.

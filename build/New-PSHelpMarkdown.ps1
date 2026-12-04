@@ -23,6 +23,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+. (Join-Path $PSScriptRoot 'PSHelpUri.ps1')
+
 Import-Module Microsoft.PowerShell.PlatyPS -RequiredVersion 1.0.1
 
 # Replaces PlatyPS `{{ Fill in ... }}` placeholders with TODO-flagged defaults
@@ -289,6 +291,7 @@ foreach ($name in $modules)
                 $required = if ($cmdletInfo.ContainsKey($cmdletName)) { $cmdletInfo[$cmdletName] } else { @() }
 
                 $content = Convert-PlatyPSPlaceholders -Content $content -CmdletName $cmdletName -RequiredParameters $required
+                $content = Set-AzPowerShellHelpUri -Content $content -SourceModule $name -CmdletName $cmdletName
                 [System.IO.File]::WriteAllText($file.FullName, $content, $utf8NoBom)
                 $refreshed++
             }
@@ -390,6 +393,7 @@ foreach ($name in $modules)
             $required = if ($cmdletInfo.ContainsKey($cmdletName)) { $cmdletInfo[$cmdletName] } else { @() }
 
             $content = Convert-PlatyPSPlaceholders -Content $content -CmdletName $cmdletName -RequiredParameters $required
+            $content = Set-AzPowerShellHelpUri -Content $content -SourceModule $name -CmdletName $cmdletName
             Set-Content -Path $target -Value $content -Encoding utf8 -NoNewline
             $copied++
         }

@@ -1,6 +1,8 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+using System.Collections;
+using System.Management.Automation.Language;
 using System.Text.Json.Nodes;
 using Core.Abstractions;
 using Core.Abstractions.Runtime;
@@ -831,25 +833,26 @@ public class ConfigCliTests
         var psModulePath = Path.Combine(repoRoot!, "src", "PS", "Config", "Config.psd1");
         Assert.True(File.Exists(psModulePath), $"PowerShell module manifest not found at {psModulePath}");
 
-        // Verify binary cmdlet declarations in manifest
-        var manifestContent = File.ReadAllText(psModulePath);
+        AssertConfigManifestExports(File.ReadAllText(psModulePath));
+    }
 
-        var expectedCmdlets = new[]
-        {
-            "Get-AzConfig",
-            "Set-AzConfig",
-            "Remove-AzConfig",
-            "Get-AzConfigInfo"
-        };
-
-        foreach (var cmdlet in expectedCmdlets)
-        {
-            Assert.Contains(cmdlet, manifestContent);
-        }
-
-        Assert.Contains("Microsoft.Azure.Azclips.Cmdlets.Config.dll", manifestContent);
-        Assert.Contains("FunctionsToExport = @()", manifestContent);
-        Assert.DoesNotContain("Get-AzConfigList", manifestContent);
+    [Fact]
+    public void PowerShellModule_ShouldAllowRemovedCmdletNamesInReleaseNotes()
+    {
+        AssertConfigManifestExports("""
+            @{
+                RootModule = 'Microsoft.Azure.Azclips.Cmdlets.Config.dll'
+                FunctionsToExport = @()
+                CmdletsToExport = 'Get-AzConfig', 'Set-AzConfig', 'Remove-AzConfig', 'Get-AzConfigInfo'
+                PrivateData = @{
+                    PSData = @{
+                        ReleaseNotes = @'
+            Remove 'Get-AzConfigList'; use 'Get-AzConfig' for collection and single-setting reads.
+            '@
+                    }
+                }
+            }
+            """);
     }
 
     [Fact]
@@ -894,6 +897,32 @@ public class ConfigCliTests
         Assert.False(getMetadata.Parameters["Key"].IsRequired);
         Assert.DoesNotContain("Json", getMetadata.Parameters.Keys);
         Assert.DoesNotContain("Get-AzConfigList", extensionIndex.GetCommandKeys(ClientType.PowerShell));
+    }
+
+    private static void AssertConfigManifestExports(string manifestContent)
+    {
+        var ast = System.Management.Automation.Language.Parser.ParseInput(manifestContent, out _, out var errors);
+        Assert.Empty(errors);
+
+        var pipeline = Assert.IsType<PipelineAst>(Assert.Single(ast.EndBlock.Statements));
+        var command = Assert.IsType<CommandExpressionAst>(Assert.Single(pipeline.PipelineElements));
+        var manifestAst = Assert.IsType<HashtableAst>(command.Expression);
+        var manifest = Assert.IsType<Hashtable>(manifestAst.SafeGetValue());
+
+        var expectedCmdlets = new[]
+        {
+            "Get-AzConfig",
+            "Set-AzConfig",
+            "Remove-AzConfig",
+            "Get-AzConfigInfo"
+        };
+
+        var exportedCmdlets = Assert.IsType<object[]>(manifest["CmdletsToExport"])
+            .Select(cmdlet => Assert.IsType<string>(cmdlet));
+
+        Assert.Equal(expectedCmdlets.Order(StringComparer.Ordinal), exportedCmdlets.Order(StringComparer.Ordinal));
+        Assert.EndsWith("Microsoft.Azure.Azclips.Cmdlets.Config.dll", Assert.IsType<string>(manifest["RootModule"]));
+        Assert.Empty(Assert.IsType<object[]>(manifest["FunctionsToExport"]));
     }
 
     private sealed class TestConfigurationProvider(string configFilePath) : IConfigurationProvider

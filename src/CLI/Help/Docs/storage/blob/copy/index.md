@@ -2,7 +2,7 @@
 summary: Manage asynchronous blob copy operations.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/blob/copy?view=azure-cli-preview
 ---
 
 Description: Start a server-side copy into a blob from a source URL. The copy runs asynchronously; check its progress with `az storage blob show`.

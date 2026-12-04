@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Build and Test](https://github.com/Azure/azclips/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/Azure/azclips/actions/workflows/build-and-test.yml)
 [![Public preview](https://img.shields.io/badge/status-public%20preview-blue.svg)](#getting-started)
+[<img src="https://devin.ai/assets/askdeepwiki.png" alt="Ask DeepWiki" height="20"/>](https://deepwiki.com/Azure/azclips)
 
 > [!IMPORTANT]
 > **Public preview**
@@ -131,7 +132,6 @@ azclips/
 ├── toolkit/          # TypeScript toolkit packages
 ├── tools/            # Repository tooling (help generation, ...)
 ├── TUI/              # Terminal UI app
-├── wiki/             # Rendered documentation site (npm run preview)
 ├── azclips.slnx      # Main solution file
 ├── global.json       # Pinned .NET SDK version
 ├── AGENTS.md         # Repository guidelines

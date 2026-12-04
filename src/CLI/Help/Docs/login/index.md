@@ -2,7 +2,7 @@
 summary: Authenticate to Azure.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/reference-index?view=azure-cli-preview#az-login
 ---
 
 Description: Authenticate to Azure and persist account context for subsequent commands.

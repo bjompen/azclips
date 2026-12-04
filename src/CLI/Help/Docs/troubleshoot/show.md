@@ -2,7 +2,7 @@
 summary: Show the complete saved command and error locally.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/troubleshoot?view=azure-cli-preview#az-troubleshoot-show
 ---
 
 Description: Read one saved failure by its exact ID without AI. Output has id, command, and errorDetail fields. Unlike list, show preserves the full original command and error text. It does not change or clean up history.

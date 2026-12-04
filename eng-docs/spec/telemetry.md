@@ -471,7 +471,7 @@ does not establish plan adoption, successful execution, or resolution of the ori
 | **OTLP (local)** | `http://localhost:4317`, port via `AZCLIPS_OTLP_PORT` | Debug builds only |
 
 A Debug build exports to the local OTLP collector and Aria simultaneously; a Release build
-exports to Aria only. See [`wiki/02-deep-dive/telemetry.md#export-targets`](../../wiki/02-deep-dive/telemetry.md#export-targets).
+exports to Aria only.
 
 ### Local File Export
 

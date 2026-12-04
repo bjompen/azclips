@@ -17,6 +17,7 @@
 -->
 ## Upcoming Release
 
+## Version 0.1.7
 * List effective configuration including built-in defaults with `Get-AzConfig`.
     - Defaults are now included automatically; `-IncludeDefaults` has been removed. Use `-ConfiguredOnly` to show only file and environment values.
     - `Get-AzConfig` no longer requires `-Key`; keyed and section reads retain their existing behavior.

@@ -2,7 +2,7 @@
 summary: Query Microsoft Entra directory objects through Microsoft Graph.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph?view=azure-cli-preview
 ---
 
 Description: Query Microsoft Entra directory objects — such as users, groups, and application registrations — through Microsoft Graph. Use subcommands to look up, list, check, or manage resources in the signed-in tenant.

@@ -2,7 +2,7 @@
 summary: Create a certificate version from an explicit policy.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/keyvault/certificate?view=azure-cli-preview#az-keyvault-certificate-create
 ---
 
 Description: Start issuance using exactly one of `--policy` (classic CLI or REST policy JSON, including `@file`) or `--policy-file` (UTF-8 JSON). Requires certificates/create and certificates/get when waiting. Known issuers are polled at the named pending endpoint. Default timeout is 300 seconds; `--timeout` accepts 1-3600 seconds. `--no-wait` and issuer `Unknown` return pending immediately. Returns a certificate operation with classic CLI field names, not a certificate bundle. Local timeout or cancellation does not cancel server issuance. External signing/CSR merge requires another tool.

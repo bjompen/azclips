@@ -2,7 +2,7 @@
 summary: Manage Azure role assignments.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/role/assignment?view=azure-cli-preview
 ---
 
 Description: Manage role assignments at a subscription, resource group, or resource scope.

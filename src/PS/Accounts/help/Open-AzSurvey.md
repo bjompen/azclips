@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.Accounts.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.accounts/open-azsurvey?view=azps-preview
 Locale: en-US
 Module Name: Accounts
 ms.date: 09/25/2026

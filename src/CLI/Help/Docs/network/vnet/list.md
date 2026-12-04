@@ -2,7 +2,7 @@
 summary: List virtual networks.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/network/vnet?view=azure-cli-preview#az-network-vnet-list
 ---
 
 Description: List virtual networks in a resource group, or across the whole subscription when `--resource-group` is omitted. Results are paginated transparently: every page is followed and the combined set is returned as a single array.

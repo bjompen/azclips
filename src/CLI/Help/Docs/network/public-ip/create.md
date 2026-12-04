@@ -2,7 +2,7 @@
 summary: Create a public IP address.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/network/public-ip?view=azure-cli-preview#az-network-public-ip-create
 ---
 
 Description: Create a public IP address in a resource group. The SKU defaults to `Standard`, the IP version to `IPv4` and the idle timeout to 4 minutes. The allocation method defaults to `Static` for the Standard SKUs and `Dynamic` for the Basic SKU.

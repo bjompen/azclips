@@ -1,3 +1,27 @@
+## v0.1.9 - 2026-11-29 22:24 UTC
+
+#### Agent
+- `az troubleshoot`: Recovery plans no longer suggest installing extensions for command groups that are not available (#1441)
+- `az troubleshoot`: Recovery plans keep the resource name you typed unless it is a likely typo of an existing resource (#1441)
+- `az agent tool docs list/show`: Render indented JSON and support `--query` and `--output` (#1485)
+
+#### CLI
+- `az config list` and `az config get`: Show built-in defaults and whether effective values match them (#1507)
+- Preserve table columns and headers in narrow terminals, allowing wrapping when readable minimum widths cannot fit (#1498)
+- [BREAKING CHANGE] `az config list`: Include defaults by default and replace `--all` with `--configured-only` for file and environment values (#1488)
+- Preserve multiple paragraphs in CLI help descriptions (#1472)
+
+#### PowerShell
+- `Get-AzConfig`: Expose built-in defaults and whether effective values match them (#1507)
+- [BREAKING CHANGE] Remove `Get-AzConfigList` and `-IncludeDefaults`; use `Get-AzConfig` for defaults-inclusive enumeration or `Get-AzConfig -ConfiguredOnly` for file and environment values (#1488)
+- `Get-AzConfig`: Allow parameterless enumeration of effective settings, with `-ConfiguredOnly` to exclude defaults (#1488)
+
+#### Az.Config 0.1.7
+* List effective configuration including built-in defaults with `Get-AzConfig`.
+    - Defaults are now included automatically; `-IncludeDefaults` has been removed. Use `-ConfiguredOnly` to show only file and environment values.
+    - `Get-AzConfig` no longer requires `-Key`; keyed and section reads retain their existing behavior.
+    - Remove `Get-AzConfigList`; use `Get-AzConfig` for collection and single-setting reads.
+
 ## v0.1.8 - 2026-11-15 20:17 UTC
 
 #### Agent

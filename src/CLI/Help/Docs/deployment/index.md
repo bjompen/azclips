@@ -2,7 +2,7 @@
 summary: Manage Azure Resource Manager (ARM/Bicep) deployments.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/deployment?view=azure-cli-preview
 ---
 
 Description: Create and inspect Azure Resource Manager deployments at resource-group, subscription, management-group scope, and tenant scope. Resource-group-scoped deployments are managed with `az deployment group`, subscription-scoped deployments with `az deployment sub`, tenant commands under `az deployment tenant`, and management-group-scoped deployments with `az deployment mg`. 

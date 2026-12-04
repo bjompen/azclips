@@ -10,6 +10,7 @@ using Core.Abstractions;
 using Core.Cli;
 using Core.DependencyInjection;
 using Core.Extensions;
+using Core.Runtime.Persistence;
 using Core.Telemetry;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -46,6 +47,7 @@ public abstract class CLIBenchmarkBase : BenchmarkBase
 
     private string _extensionsRoot = null!;
     private StageTraceDirectoryProvider _traceDirectory = null!;
+    private TelemetryUploadReservation _uploadReservation = null!;
 
     [GlobalSetup]
     public void GlobalSetup()
@@ -83,6 +85,8 @@ public abstract class CLIBenchmarkBase : BenchmarkBase
             TelemetryArtifacts.WarmupDirectory,
             TelemetryArtifacts.ActualDirectory,
             Stage);
+        _uploadReservation = new TelemetryUploadReservation(
+            new FilePersistenceStore(TelemetryArtifacts.UploadReservationHome));
     }
 
     [IterationSetup]
@@ -95,9 +99,9 @@ public abstract class CLIBenchmarkBase : BenchmarkBase
     }
 
     /// <summary>
-    /// Registers the production <see cref="TelemetryService"/> and this benchmark's trace
-    /// directories. Runs after <see cref="BenchmarkBase.RegisterBenchmarkStubs"/>, so DI last-wins
-    /// semantics take the production service over <c>StubTelemetryService</c>.
+    /// Registers the production <see cref="TelemetryService"/>, this benchmark's trace directories,
+    /// and its upload reservation store. Runs after <see cref="BenchmarkBase.RegisterBenchmarkStubs"/>,
+    /// so DI last-wins semantics take the production service over <c>StubTelemetryService</c>.
     /// </summary>
     /// <remarks>
     /// Repeated every iteration because <c>[IterationCleanup]</c> disposes the container; the
@@ -109,6 +113,7 @@ public abstract class CLIBenchmarkBase : BenchmarkBase
         {
             services.AddSingleton<ITelemetryService, TelemetryService>();
             services.AddSingleton<ITraceDirectoryProvider>(_traceDirectory);
+            services.AddSingleton(_uploadReservation);
         });
     }
 
@@ -116,6 +121,7 @@ public abstract class CLIBenchmarkBase : BenchmarkBase
     public void IterationCleanup()
     {
         CleanupCommon();
+        TelemetryArtifacts.ClearUploadReservations();
     }
 
     [GlobalCleanup]

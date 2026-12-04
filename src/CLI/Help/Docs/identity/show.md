@@ -2,7 +2,7 @@
 summary: Show a user-assigned managed identity.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/identity?view=azure-cli-preview#az-identity-show
 ---
 
 Description: Get a user-assigned managed identity by name and resource group, or by its full Azure resource ID.

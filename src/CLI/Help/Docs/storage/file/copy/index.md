@@ -2,7 +2,7 @@
 summary: Manage asynchronous file copy operations.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/file/copy?view=azure-cli-preview
 ---
 
 Description: Start a server-side copy into a file from another Azure file or blob. The copy runs asynchronously; check its progress with `az storage file show`.

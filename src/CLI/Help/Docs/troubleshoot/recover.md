@@ -2,7 +2,7 @@
 summary: Recover from a saved command failure with AI.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/troubleshoot?view=azure-cli-preview#az-troubleshoot-recover
 ---
 
 Description: Diagnose a saved failure using the same AI flow as automatic recovery. Without --id, select this terminal's latest saved failure, falling back to the global latest. Use an exact --id to select another record. The default style is oneshot. --style overrides agent.recovery.style for this invocation only.

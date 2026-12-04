@@ -2,7 +2,7 @@
 summary: Create a blob container.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/container?view=azure-cli-preview#az-storage-container-create
 ---
 
 Description: Create a container in a storage account. Containers are private by default; use `--public-access` to allow anonymous read access to blobs or to the whole container.

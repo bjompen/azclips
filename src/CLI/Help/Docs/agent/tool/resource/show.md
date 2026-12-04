@@ -2,7 +2,7 @@
 summary: Return details for one resource from the local ARM cache, optionally augmented with a live ARM GET for deep fields (properties, provisioningState).
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/agent/tool/resource?view=azure-cli-preview#az-agent-tool-resource-show
 ---
 
 Description: `az agent tool resource show` wraps the agent's `get_resource_details` tool. Given a resource name or full ARM id, returns the cache row (id, type, location, sku, tags, kind, identity, managedBy). Pass `--live` to also fetch the current ARM body — costs one live GET (~200-500ms) but exposes fields the cache does not carry (`properties`, `provisioningState`, endpoints, encryption). Default is cache-only.

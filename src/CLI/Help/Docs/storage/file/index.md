@@ -2,7 +2,7 @@
 summary: Manage files in Azure file shares.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/file?view=azure-cli-preview
 ---
 
 Description: Create, upload, download, list, inspect, copy, and delete files in a file share. Files are addressed by `--share-name` and `--path`, where the path includes any parent directories.

@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.Accounts.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.accounts/connect-azaccount?view=azps-preview
 Locale: en-US
 Module Name: Accounts
 ms.date: 10/28/2026

@@ -2,7 +2,7 @@
 summary: Get the details of a Microsoft Entra group.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/group?view=azure-cli-preview#az-msgraph-group-show
 ---
 
 Description: Retrieve full details for a group. Accepts either the group's object ID or its display name (prefix works if there is a unique match).

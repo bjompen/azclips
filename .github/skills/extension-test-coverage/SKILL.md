@@ -405,8 +405,10 @@ Do not soften the local Python test/generator exit codes: local failures still
 identify actual tooling problems. CI handles their advisory status explicitly.
 
 On push to main, valid output is published to `gh-pages/dev/test-coverage/`.
-The existing build-wiki workflow imports that directory into
-`wiki/.vitepress/dist/dev/test-coverage`, matching the benchmark model.
+The deploy-dev-dashboards workflow publishes that directory alongside
+`gh-pages/dev/bench/` directly to GitHub Pages, without building the local wiki
+or installing VitePress. It stages both dashboards under `pages/dev/`, preserving
+their published URLs.
 Local generation does not publish or change branch-protection settings.
 Keep this workflow out of required merge checks; administrators control repository
 rules, and the workflow cannot promise against future external rule changes.

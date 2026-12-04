@@ -2,7 +2,7 @@
 summary: List the members of a Microsoft Entra group.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/group/member?view=azure-cli-preview#az-msgraph-group-member-list
 ---
 
 Description: List every user, group, service principal, or device that is a direct member of the specified group. The group can be identified by object ID, display name prefix (single match required), or exact display name.

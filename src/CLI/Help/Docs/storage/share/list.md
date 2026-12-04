@@ -2,7 +2,7 @@
 summary: List file shares in a storage account.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/share?view=azure-cli-preview#az-storage-share-list
 ---
 
 Description: List the file shares in a storage account, following continuation markers until all pages are returned. Use `--prefix` to filter by name.

@@ -1,5 +1,9 @@
 {
   "moniker": "azure-cli-preview",
+  "onlineHelpBaseUrl": "https://learn.microsoft.com/cli/azure",
+  "onlineHelpExceptions": {
+    "version": "The intrinsic version command is not currently exported to the published CLI reference."
+  },
   "versionFolder": "preview-version",
   "targetRepoPath": "../azure-docs-cli",
   "sourceRepoUrl": "https://github.com/Azure/azclips",

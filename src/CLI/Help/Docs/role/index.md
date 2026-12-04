@@ -2,7 +2,7 @@
 summary: Manage Azure role-based access control (RBAC).
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/role?view=azure-cli-preview
 ---
 
 Description: Manage Azure role assignments.

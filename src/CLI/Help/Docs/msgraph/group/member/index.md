@@ -2,7 +2,7 @@
 summary: Manage members of a Microsoft Entra group.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/group/member?view=azure-cli-preview
 ---
 
 Description: List a group's members and check whether a directory object is a member of a group.

@@ -2,7 +2,7 @@
 summary: Update a federated identity credential on a user-assigned managed identity.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/identity/federated-credential?view=azure-cli-preview#az-identity-federated-credential-update
 ---
 
 Description: Update the issuer, audiences, subject, or claims-matching-expression of a federated identity credential, or update generic properties with --set/--add/--remove. Setting --subject clears any existing claims-matching-expression, and vice versa, since the two are mutually exclusive.

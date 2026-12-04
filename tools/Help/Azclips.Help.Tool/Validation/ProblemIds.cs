@@ -47,6 +47,8 @@ namespace Azclips.Help.Tool.Validation
         public const string CLI_L3_InvalidValue = "CLI_L3_InvalidValue";
         // Every CLI example must include all required parameters on the routed command (mirrors PSL3).
         public const string CLI_L4_MissingRequiredFlag = "CLI_L4_MissingRequiredFlag";
+        public const string CLI_InvalidOnlineVersion = "CLI_InvalidOnlineVersion";
+        public const string CLI_OnlineVersionUnavailable = "CLI_OnlineVersionUnavailable";
 
         // PowerShellExampleSyntaxValidator
         public const string PS_ParseError = "PS_ParseError";
@@ -79,6 +81,7 @@ namespace Azclips.Help.Tool.Validation
 
         public const string PSL16_EmptyLinkTarget = "PSL16_EmptyLinkTarget";
         public const string PSL17_InvalidDate = "PSL17_InvalidDate";
+        public const string PSL18_InvalidHelpUri = "PSL18_InvalidHelpUri";
 
         // Tool-level (Program.cs)
         public const string Tool_CmdletAssemblyLoadFailed = "Tool_CmdletAssemblyLoadFailed";

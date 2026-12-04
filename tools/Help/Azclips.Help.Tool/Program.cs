@@ -14,6 +14,19 @@ var defaultOutputRoot = Path.Combine(repoRoot, "artifacts", "help");
 var artifactsRoot = GetArg(args, "--artifacts-root") ?? defaultArtifactsRoot;
 var outputRoot = GetArg(args, "--output-root") ?? defaultOutputRoot;
 var scaffoldExtension = GetArg(args, "--scaffold");
+var updateOnlineVersion = GetArg(args, "--update-online-version");
+
+if (args.Contains("--update-online-version") && updateOnlineVersion is null)
+{
+    Console.Error.WriteLine("--update-online-version requires a CLI verb, for example: --update-online-version vm");
+    return 1;
+}
+
+if (scaffoldExtension is not null && updateOnlineVersion is not null)
+{
+    Console.Error.WriteLine("Use --scaffold or --update-online-version, not both.");
+    return 1;
+}
 
 if (!Directory.Exists(artifactsRoot))
 {
@@ -27,12 +40,6 @@ string[] knownCmdletAssemblyPatterns =
     "Microsoft.Azure.Azclips.Cmdlets.*.dll",
 ];
 
-var structureReport = new MarkdownStructureValidator().Validate(repoRoot);
-aggregateReport.Merge(structureReport);
-
-var wellFormednessReport = new MarkdigWellFormednessValidator().Validate(repoRoot);
-aggregateReport.Merge(wellFormednessReport);
-
 Directory.CreateDirectory(outputRoot);
 
 ExtensionAssemblyLoader.InstallResolver(artifactsRoot);
@@ -45,12 +52,14 @@ if (extensionDlls.Count == 0)
     return 0;
 }
 
-if (scaffoldExtension is not null)
+var onlineVersions = CliHelpOnlineVersion.Load(repoRoot);
+
+if (scaffoldExtension is not null || updateOnlineVersion is not null)
 {
     // --scaffold takes a verb (the user-facing CLI noun, e.g. "disk", "vm", "group").
     // Find the extension assembly whose [ExtensionVerb] declarations contain that verb,
     // then scaffold just that verb's slice of the routed command table.
-    var scaffoldVerb = scaffoldExtension.ToLowerInvariant();
+    var scaffoldVerb = (scaffoldExtension ?? updateOnlineVersion!).ToLowerInvariant();
 
     IExtensionIndex? scaffoldIndex = null;
     foreach (var dllPath in extensionDlls)
@@ -84,14 +93,29 @@ if (scaffoldExtension is not null)
             break;
         }
     }
-    if (scaffoldIndex is null)
+    var isIntrinsic = IntrinsicVerbs.TryResolve(scaffoldVerb, out var canonicalVerb);
+    if (scaffoldIndex is null && (updateOnlineVersion is null || !isIntrinsic))
     {
-        Console.Error.WriteLine($"--scaffold: no installed extension contributes verb '{scaffoldVerb}'.");
+        Console.Error.WriteLine($"No installed extension contributes verb '{scaffoldVerb}'.");
         return 1;
     }
 
-    return Scaffolder.Scaffold(repoRoot, scaffoldVerb, scaffoldIndex);
+    if (updateOnlineVersion is not null)
+    {
+        var rootCommands = scaffoldIndex?.GetCommandTable(ClientType.CLI).Keys
+            .Select(HelpCommandKey.Normalize).ToHashSet(StringComparer.OrdinalIgnoreCase)
+            ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase) { canonicalVerb };
+        return onlineVersions.Update(repoRoot, isIntrinsic ? canonicalVerb : scaffoldVerb, rootCommands);
+    }
+
+    return Scaffolder.Scaffold(repoRoot, scaffoldVerb, scaffoldIndex!);
 }
+
+var structureReport = new MarkdownStructureValidator().Validate(repoRoot);
+aggregateReport.Merge(structureReport);
+
+var wellFormednessReport = new MarkdigWellFormednessValidator().Validate(repoRoot);
+aggregateReport.Merge(wellFormednessReport);
 
 var manifests = new List<HelpManifest>();
 var validatedExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -167,6 +191,13 @@ foreach (var dllPath in extensionDlls)
         WriteJson(Path.Combine(extensionOutputDir, fileName), manifest);
     }
 }
+
+var rootCommandNames = indexesByCliGroup.Values
+    .SelectMany(static index => index.GetCommandTable(ClientType.CLI).Keys)
+    .Select(HelpCommandKey.Normalize)
+    .Concat(IntrinsicVerbs.All.Select(static verb => verb.Name))
+    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+aggregateReport.Merge(new CliOnlineVersionValidator(onlineVersions).Validate(repoRoot, rootCommandNames));
 
 var exampleSyntaxReport = new ExampleSyntaxValidator().Validate(repoRoot, indexesByCliGroup);
 aggregateReport.Merge(exampleSyntaxReport);

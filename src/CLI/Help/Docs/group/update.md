@@ -2,7 +2,7 @@
 summary: Update a resource group.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/group?view=azure-cli-preview#az-group-update
 ---
 
 Description: Update a resource group without recreating it. Replace all tags with `--tags`, clear tags with an empty value, or modify an individual patchable property with `--set`. Use `--force-string` with `--set` when a value that resembles JSON, a number, or a boolean must remain a string.

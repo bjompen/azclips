@@ -2,7 +2,7 @@
 summary: Create a Microsoft Entra application registration.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/msgraph/app?view=azure-cli-preview#az-msgraph-app-create
 ---
 
 Description: Register a new Microsoft Entra application. Only `--display-name` is required; the created application, including its object ID and app ID, is returned.

@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.KeyVault.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.keyvault/remove-azkeyvaultsecret?view=azps-preview
 Locale: en-US
 Module Name: KeyVault
 ms.date: 09/18/2026

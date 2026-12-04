@@ -2,7 +2,7 @@
 summary: List public IP addresses.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/network/public-ip?view=azure-cli-preview#az-network-public-ip-list
 ---
 
 Description: List public IP addresses in a resource group, or across the whole subscription when `--resource-group` is omitted.

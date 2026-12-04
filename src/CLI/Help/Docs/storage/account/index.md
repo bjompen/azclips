@@ -2,7 +2,7 @@
 summary: Manage Azure Storage accounts.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/account?view=azure-cli-preview
 ---
 
 Description: Create and manage Azure Storage accounts. Backed by `az storage account create/show/list/delete`, which mirror the corresponding Azure CLI verbs. Create supports SKU and kind selection, access tiers, TLS and public access settings, network rules, customer-managed encryption keys, managed identities, Azure Files identity-based authentication, SAS and key policies, and account-level immutability.

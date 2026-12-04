@@ -2,7 +2,7 @@
 summary: Manage Azure Storage accounts and resources.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage?view=azure-cli-preview
 ---
 
 Description: Manage Azure Storage accounts and their data. Use `az storage account` to manage storage accounts. Use `az storage container` and `az storage blob` for Blob Storage data, and `az storage share`, `az storage directory`, and `az storage file` for Azure Files data. Data-plane commands authenticate with `--account-name` and `--account-key`, or with `--sas-token`.

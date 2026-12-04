@@ -2,7 +2,7 @@
 summary: Delete a configuration value.
 status: ga
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/config?view=azure-cli-preview#az-config-delete
 ---
 
 Description: Remove a configuration setting by key. Once deleted, the setting reverts to its default value (if one exists). Unknown keys are rejected unless --force is specified.

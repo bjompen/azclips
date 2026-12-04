@@ -2,7 +2,7 @@
 summary: Manage blob containers.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/container?view=azure-cli-preview
 ---
 
 Description: Create and delete blob containers in a storage account. Authenticate with `--account-name` and `--account-key`, or with `--sas-token`.

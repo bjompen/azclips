@@ -15,6 +15,7 @@ public record RuntimeHelpGroup(
     IReadOnlyList<RuntimeHelpCommandSummary> Commands)
 {
     public HelpTag[] RootCommandTags { get; init; } = [];
+    public string? OnlineVersion { get; init; }
 }
 
 /// <summary>
@@ -41,7 +42,10 @@ public record RuntimeHelpCommand(
     string Description,
     IReadOnlyList<RuntimeHelpParameter> Parameters,
     IReadOnlyList<RuntimeHelpExample> Examples,
-    HelpTag[] Tags);
+    HelpTag[] Tags)
+{
+    public string? OnlineVersion { get; init; }
+}
 
 /// <summary>
 /// Represents a parameter in runtime command help output.

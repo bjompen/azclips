@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: Microsoft.Azure.Azclips.Cmdlets.Network.dll-Help.xml
-HelpUri: ''
+HelpUri: https://learn.microsoft.com/powershell/module/az.network/remove-azpublicipaddress?view=azps-preview
 Locale: en-US
 Module Name: Network
 ms.date: 09/25/2026

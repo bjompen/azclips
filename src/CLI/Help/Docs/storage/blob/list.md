@@ -2,7 +2,7 @@
 summary: List blobs in a container.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/blob?view=azure-cli-preview#az-storage-blob-list
 ---
 
 Description: List the blobs in a container, following continuation markers until all pages are returned. Use `--prefix` to filter by name.

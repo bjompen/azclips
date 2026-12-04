@@ -2,7 +2,7 @@
 summary: Create an empty file.
 status: preview
 schema: 1.0.0
-online version:
+online version: https://learn.microsoft.com/cli/azure/storage/file?view=azure-cli-preview#az-storage-file-create
 ---
 
 Description: Create a file in a file share without uploading content. Use `--size` to set the file length in bytes; the content is zero-filled.
